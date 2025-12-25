@@ -260,6 +260,7 @@ class MCP7940_Class {
   bool     begin(const uint8_t sda = SDA, const uint8_t scl = SCL,
                  const uint32_t i2cSpeed = I2C_STANDARD_MODE) const;
   bool     deviceStatus() const;
+  bool     clockStatus() const;
   bool     deviceStart() const;
   bool     deviceStop() const;
   DateTime now() const;

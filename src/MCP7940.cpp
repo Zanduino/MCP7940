@@ -331,10 +331,18 @@ uint8_t MCP7940_Class::int2bcd(const uint8_t dec) const {
 bool MCP7940_Class::deviceStatus() const {
   /*!
       @brief  checks to see if the MCP7940 crystal has been turned on or off
-      @brief  Sets the status register to turn on the device clock
-      @return Success status true if the crystal is on, otherwise false if off
+      @brief  Gets the status register bit which turns on the device clock
+      @return Success status true if the crystal is turned on, otherwise false if off
    */
   return readRegisterBit(MCP7940_RTCSEC, MCP7940_ST);
+}  // of method DeviceStatus
+bool MCP7940_Class::clockStatus() const {
+  /*!
+      @brief  checks to see if the MCP7940 crystal is actually running
+      @brief  Gets the status bit indicating whether the crystal actually runs
+      @return Success status true if the crystal is on, otherwise false if off
+   */
+  return readRegisterBit(MCP7940_RTCWKDAY, MCP7940_OSCRUN);
 }  // of method DeviceStatus
 bool MCP7940_Class::deviceStart() const {
   /*!
